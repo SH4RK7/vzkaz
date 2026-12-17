@@ -7,14 +7,22 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#150e0b;color:#fff6e8;font-family:system-ui,sans-serif;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:14px;text-align:center;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent}
-canvas{width:min(100%,440px,calc(78dvh*333/458));height:auto;border-radius:26px;box-shadow:0 0 0 3px #d9ab4a,0 14px 44px #000a;background:#f6f5f4}
+#okno{position:relative;width:min(100%,440px,calc(78dvh*333/458));border-radius:26px;box-shadow:0 0 0 3px #d9ab4a,0 14px 44px #000a;background:#f6f5f4;overflow:hidden}
+canvas{display:block;width:100%;height:auto}
+#vzkaz{position:absolute;top:16px;left:6%;width:88%;padding:16px 14px 14px;border-radius:14px;border:2px solid #b88a2e;background:linear-gradient(#f8e9b4,#e4bd5c);box-shadow:0 6px 18px #0005;color:#4a2f0b;font:italic 600 1.3rem/1.35 Georgia,serif;text-align:center;transform:translateY(-140%);transition:transform 3.2s cubic-bezier(.25,.6,.25,1);pointer-events:none}
+#vzkaz.dole{transform:translateY(0)}
+#vzkaz::before,#vzkaz::after{content:"";position:absolute;top:-60px;width:2px;height:60px;background:#b88a2e}
+#vzkaz::before{left:22%}#vzkaz::after{right:22%}
+#vzkazText{white-space:pre-wrap}
+#vzkazText::after{content:"|";opacity:.6;animation:bliká 1s steps(1) infinite}
+@keyframes bliká{50%{opacity:0}}
 #text{min-height:3.4em;font-size:1.25rem;line-height:1.4}
 .srdce{position:fixed;bottom:-40px;font-size:28px;animation:let 4s linear forwards;pointer-events:none}
 @keyframes let{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
 </style>
 </head>
 <body>
-<canvas id="scena" width="666" height="916"></canvas>
+<div id="okno"><canvas id="scena" width="666" height="916"></canvas><div id="vzkaz"><span id="vzkazText"></span></div></div>
 <p id="text">Klepni na Punche 🐵<br><small>Zesil si zvuk.</small></p>
 <script>
 // ===== TEXT VZKAZU (používá se jen pro náhradní hlas telefonu, když chybí nahrávka) =====
@@ -109,6 +117,21 @@ function kresli(t){
 }
 requestAnimationFrame(kresli);
 
+// cedulka, která se spustí shora a vzkaz se na ni postupně napíše
+const VZKAZ = 'Nyní si dárek můžeš vyzkoušet 💛';
+let psani = null, spusteni = null;
+function ukazVzkaz(){
+  const v = $('vzkaz'), t = $('vzkazText'); t.textContent = '';
+  clearInterval(psani); clearTimeout(spusteni);
+  v.classList.add('dole');
+  spusteni = setTimeout(()=>{
+    const znaky = Array.from(VZKAZ); let i = 0;
+    psani = setInterval(()=>{ t.textContent = znaky.slice(0, ++i).join(''); if(i >= znaky.length) clearInterval(psani); }, 95);
+  }, 3000);
+}
+function skryjVzkaz(){ clearInterval(psani); clearTimeout(spusteni); $('vzkaz').classList.remove('dole'); $('vzkazText').textContent = ''; }
+if(location.hash === '#konec') window.addEventListener('load', ukazVzkaz);
+
 function srdicka(){
   for(let i=0;i<30;i++) setTimeout(()=>{
     const s = document.createElement('span'); s.className='srdce';
@@ -116,7 +139,7 @@ function srdicka(){
     document.body.appendChild(s); setTimeout(()=>s.remove(),4100);
   }, i*130);
 }
-function konec(){ mluvi=false; srdicka(); setTimeout(()=>{ ociCil=0; bezi=false; },1500); text.innerHTML='Klepni znovu 💛'; text.style.visibility='visible'; }
+function konec(){ mluvi=false; srdicka(); ukazVzkaz(); setTimeout(()=>{ ociCil=0; bezi=false; },1500); text.innerHTML='Klepni znovu 💛'; text.style.visibility='visible'; }
 
 function veta(i){
   if(i >= VETY.length) return konec();
@@ -144,13 +167,13 @@ function nahravka(){
 }
 
 function spust(){
-  if(bezi) return; bezi = true; text.style.visibility = 'hidden'; ociCil = 1;
+  if(bezi) return; bezi = true; text.style.visibility = 'hidden'; ociCil = 1; skryjVzkaz();
   if(HLAS.startsWith('data:')) return nahravka();
   if('speechSynthesis' in window) speechSynthesis.cancel();
   veta(0);
 }
 document.body.addEventListener('click', spust);
-window.addEventListener('load', ()=>{ if(!ladeni) spust(); });
+window.addEventListener('load', ()=>{ if(!ladeni && location.hash !== '#konec') spust(); });
 </script>
 </body>
 </html>
