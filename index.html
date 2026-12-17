@@ -16,23 +16,34 @@ svg{width:100%;max-width:440px;max-height:78dvh;border-radius:26px;box-shadow:0 
 <body>
 <svg id="scena" viewBox="0 0 400 480" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <radialGradient id="pozadi" cx="50%" cy="38%" r="75%"><stop offset="0" stop-color="#5b3b2a"/><stop offset="1" stop-color="#1b110d"/></radialGradient>
-    <radialGradient id="plys" cx="45%" cy="35%" r="70%"><stop offset="0" stop-color="#d9692b"/><stop offset="1" stop-color="#963f16"/></radialGradient>
-    <radialGradient id="srst" cx="40%" cy="30%" r="75%"><stop offset="0" stop-color="#6a584e"/><stop offset="1" stop-color="#46382f"/></radialGradient>
+    <radialGradient id="pozadi" cx="50%" cy="40%" r="80%"><stop offset="0" stop-color="#fffaf3"/><stop offset="1" stop-color="#eadccb"/></radialGradient>
+    <radialGradient id="plys" cx="40%" cy="30%" r="80%"><stop offset="0" stop-color="#ee7d33"/><stop offset="1" stop-color="#a84a18"/></radialGradient>
+    <radialGradient id="srst" cx="40%" cy="30%" r="80%"><stop offset="0" stop-color="#6d594d"/><stop offset="1" stop-color="#43352d"/></radialGradient>
     <clipPath id="ustaClip"><path id="ustaClipPath"/></clipPath>
+    <clipPath id="punchClip"><ellipse cx="276" cy="318" rx="88" ry="120" transform="rotate(12 276 318)"/></clipPath>
+    <clipPath id="plysClip"><path id="plysTeloClip"/></clipPath>
   </defs>
   <rect width="400" height="480" fill="url(#pozadi)"/>
-  <g id="snih"></g>
-  <ellipse cx="200" cy="470" rx="200" ry="40" fill="#0006"/>
+  <g id="srdicka-pozadi"></g>
+
+  <!-- velké srdce -->
+  <g id="srdce" transform="translate(338 70)"><path d="M0 -8 C-2 -22 -24 -22 -24 -6 C-24 9 -4 17 0 28 C4 17 24 9 24 -6 C24 -22 2 -22 0 -8Z" fill="none" stroke="#c9343f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></g>
+
+  <!-- PLYŠÁK: zadní část -->
+  <g id="plysA">
+    <path id="plysTelo" d="M200 48 C110 50 28 150 30 262 C32 318 58 352 92 372 L226 372 C196 336 178 298 182 248 C188 190 232 150 296 128 C312 92 262 44 200 48Z" fill="url(#plys)"/>
+    <g id="plysSrst" clip-path="url(#plysClip)"></g>
+  </g>
 
   <!-- PUNCH: tělo -->
   <g id="telo">
-    <ellipse cx="150" cy="415" rx="96" ry="98" fill="url(#srst)"/>
-    <ellipse cx="150" cy="425" rx="58" ry="68" fill="#a09186"/>
+    <ellipse id="punchTelo" cx="276" cy="318" rx="88" ry="120" transform="rotate(12 276 318)" fill="url(#srst)"/>
+    <g id="punchSrst" clip-path="url(#punchClip)"></g>
   </g>
 
   <!-- PUNCH: hlava -->
-  <g id="hlava">
+  <g transform="translate(133 14.2) scale(.68) rotate(-9 150 232)">
+   <g id="hlava">
     <circle cx="64" cy="236" r="27" fill="#4f4038"/><circle cx="64" cy="236" r="16" fill="#d9a597"/>
     <circle cx="236" cy="236" r="27" fill="#4f4038"/><circle cx="236" cy="236" r="16" fill="#d9a597"/>
     <ellipse cx="150" cy="232" rx="90" ry="84" fill="url(#srst)"/>
@@ -40,7 +51,6 @@ svg{width:100%;max-width:440px;max-height:78dvh;border-radius:26px;box-shadow:0 
     <ellipse cx="150" cy="254" rx="62" ry="56" fill="#dfb0a3"/>
     <ellipse cx="150" cy="286" rx="36" ry="26" fill="#ebc7bb"/>
     <circle cx="100" cy="268" r="12" fill="#e5808a" opacity=".35"/><circle cx="200" cy="268" r="12" fill="#e5808a" opacity=".35"/>
-    <!-- oči -->
     <g id="ocL" transform="translate(126 240)"><circle r="19" fill="#cb9487"/><g class="zorn"><circle r="14" fill="#241713"/><circle cx="-4" cy="-5" r="4.5" fill="#fff"/><circle cx="4" cy="4" r="2" fill="#fff" opacity=".7"/></g></g>
     <g id="ocR" transform="translate(174 240)"><circle r="19" fill="#cb9487"/><g class="zorn"><circle r="14" fill="#241713"/><circle cx="-4" cy="-5" r="4.5" fill="#fff"/><circle cx="4" cy="4" r="2" fill="#fff" opacity=".7"/></g></g>
     <g id="oboci" stroke="#3e312a" stroke-width="6" stroke-linecap="round" fill="none">
@@ -48,35 +58,30 @@ svg{width:100%;max-width:440px;max-height:78dvh;border-radius:26px;box-shadow:0 
     </g>
     <ellipse cx="150" cy="265" rx="7.5" ry="5.5" fill="#b4766a"/>
     <path d="M150 270 L150 279" stroke="#b4766a" stroke-width="2" fill="none"/>
-    <!-- pusa -->
     <path id="ustaVypln" fill="#4a1c1f" stroke="#a85f58" stroke-width="2" stroke-linejoin="round"/>
     <ellipse id="jazyk" fill="#e2838b" clip-path="url(#ustaClip)"/>
     <path id="ustaZavrene" fill="none" stroke="#a85f58" stroke-width="3" stroke-linecap="round"/>
+   </g>
   </g>
 
-  <!-- PLYŠÁK -->
-  <g id="plys-celek">
-    <g transform="translate(2 0)">
-      <ellipse cx="280" cy="425" rx="112" ry="98" fill="url(#plys)"/>
-      <circle cx="214" cy="308" r="24" fill="url(#plys)"/><circle cx="214" cy="308" r="14" fill="#f0d6a6"/>
-      <circle cx="350" cy="308" r="24" fill="url(#plys)"/><circle cx="350" cy="308" r="14" fill="#f0d6a6"/>
-      <circle cx="282" cy="320" r="70" fill="url(#plys)"/>
-      <circle cx="260" cy="302" r="21" fill="#f2dcb0"/><circle cx="304" cy="302" r="21" fill="#f2dcb0"/>
-      <circle cx="260" cy="302" r="11" fill="#17100d"/><circle cx="304" cy="302" r="11" fill="#17100d"/>
-      <circle cx="256" cy="298" r="3.5" fill="#fff"/><circle cx="300" cy="298" r="3.5" fill="#fff"/>
-      <ellipse cx="282" cy="342" rx="42" ry="30" fill="#f2dcb0"/>
-      <ellipse cx="282" cy="328" rx="6" ry="4" fill="#3b2418"/>
-      <path d="M260 347 Q282 360 304 347" stroke="#3b2418" stroke-width="2.6" fill="none" stroke-linecap="round"/>
-    </g>
+  <!-- PLYŠÁK: hlava dole, otočená vzhůru nohama -->
+  <g id="plysB">
+    <circle cx="70" cy="380" r="24" fill="url(#plys)"/><circle cx="70" cy="380" r="13" fill="#f0d6a6"/>
+    <circle cx="232" cy="372" r="24" fill="url(#plys)"/><circle cx="232" cy="372" r="13" fill="#f0d6a6"/>
+    <circle cx="150" cy="388" r="84" fill="url(#plys)"/>
+    <ellipse cx="148" cy="348" rx="54" ry="40" fill="#f2dcb0"/>
+    <path d="M121 359 Q148 372 176 359" stroke="#3b2418" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+    <ellipse cx="148" cy="335" rx="7" ry="4.5" fill="#3b2418"/>
+    <circle cx="112" cy="413" r="22" fill="#f2dcb0"/><circle cx="184" cy="408" r="22" fill="#f2dcb0"/>
+    <circle cx="112" cy="413" r="12" fill="#17100d"/><circle cx="184" cy="408" r="12" fill="#17100d"/>
+    <circle cx="108" cy="409" r="3.8" fill="#fff"/><circle cx="180" cy="404" r="3.8" fill="#fff"/>
   </g>
 
-  <!-- PUNCH: ruce objímají plyšáka -->
-  <g id="ruce" stroke-linecap="round" fill="none">
-    <path d="M82 400 Q150 478 262 440" stroke="#4f4038" stroke-width="38"/>
-    <path d="M202 388 Q262 352 322 396" stroke="#4f4038" stroke-width="32"/>
-    <circle cx="270" cy="438" r="21" fill="#382c26"/><circle cx="326" cy="398" r="19" fill="#382c26"/>
-    <path d="M262 428 l6 -9 M272 426 l4 -10 M282 429 l2 -10" stroke="#241b17" stroke-width="3"/>
-    <path d="M320 388 l5 -9 M330 387 l3 -10 M339 391 l1 -10" stroke="#241b17" stroke-width="3"/>
+  <!-- PUNCH: ruka objímá plyšáka -->
+  <g id="ruka" stroke-linecap="round" fill="none">
+    <path d="M222 262 Q168 262 126 300" stroke="#4a3b33" stroke-width="32"/>
+    <circle cx="122" cy="303" r="18" fill="#382c26"/>
+    <path d="M110 296 l-8 -7 M115 291 l-5 -10 M123 289 l-1 -11" stroke="#241b17" stroke-width="3"/>
   </g>
 </svg>
 <p id="text">Klepni na Punche 🐵<br><small>Zesil si zvuk.</small></p>
@@ -100,16 +105,35 @@ const ladeni = location.hash === '#ladeni';
 let bezi = false, mluvi = false, analyser = null, data = null;
 let otevreno = 0, siroko = 0;
 
-// sníh
-const snih = $('snih'), vlocky = [];
-for(let i=0;i<36;i++){
-  const c = document.createElementNS('http://www.w3.org/2000/svg','circle');
-  const v = {x:Math.random()*400, y:Math.random()*480, r:1+Math.random()*2.2, v:6+Math.random()*14, f:Math.random()*6};
-  c.setAttribute('r', v.r); c.setAttribute('fill', '#fff'); c.setAttribute('opacity', .25+Math.random()*.45);
+// plovoucí srdíčka v pozadí
+const snih = $('srdicka-pozadi'), vlocky = [];
+for(let i=0;i<14;i++){
+  const c = document.createElementNS('http://www.w3.org/2000/svg','text');
+  const v = {x:Math.random()*390, y:Math.random()*480, r:10+Math.random()*12, v:7+Math.random()*10, f:Math.random()*6};
+  c.textContent = '♥'; c.setAttribute('font-size', v.r); c.setAttribute('fill', '#e5707e'); c.setAttribute('opacity', .18+Math.random()*.25);
   snih.appendChild(c); v.el = c; vlocky.push(v);
 }
 
-// tvar pusy z hlasu: hlasitost -> otevření, "šumivost" -> šířka (i/e/s široké, o/u kulaté)
+// chlupy (malované pruhy srsti)
+function srst(zdroj, cil, n, barvy, delka, ukl){
+  const b = zdroj.getBBox(); let k = 0, pokusy = 0;
+  while(k < n && pokusy++ < n*8){
+    const x = b.x + Math.random()*b.width, y = b.y + Math.random()*b.height;
+    if(!zdroj.isPointInFill(new DOMPoint(x,y))) continue;
+    const a = ukl + (Math.random()-.5)*1.1, l = delka*(.6+Math.random()*.8);
+    const dx = Math.cos(a)*l, dy = Math.sin(a)*l;
+    const p = document.createElementNS('http://www.w3.org/2000/svg','path');
+    p.setAttribute('d', 'M'+x.toFixed(1)+' '+y.toFixed(1)+' q'+(dx*.3-dy*.15).toFixed(1)+' '+(dy*.3+dx*.15).toFixed(1)+' '+dx.toFixed(1)+' '+dy.toFixed(1));
+    p.setAttribute('stroke', barvy[k % barvy.length]); p.setAttribute('stroke-width', (1.2+Math.random()*1.6).toFixed(1));
+    p.setAttribute('stroke-linecap','round'); p.setAttribute('fill','none'); p.setAttribute('opacity', (.35+Math.random()*.4).toFixed(2));
+    cil.appendChild(p); k++;
+  }
+}
+$('plysTeloClip').setAttribute('d', $('plysTelo').getAttribute('d'));
+srst($('plysTelo'), $('plysSrst'), 520, ['#f6a057','#b8531c','#8d3a12','#f48a3c','#c85f22'], 11, 1.9);
+srst($('punchTelo'), $('punchSrst'), 240, ['#86705f','#2f2420','#5a463b','#9a8372'], 10, 2.1);
+
+// tvar pusy z hlasu z hlasu: hlasitost -> otevření, "šumivost" -> šířka (i/e/s široké, o/u kulaté)
 function analyzaHlasu(t){
   if(ladeni) return [0.75, 0.3];
   if(!mluvi) return [0, 0.3];
@@ -152,10 +176,14 @@ function kresli(t){
   // hlava, tělo, plyšák
   const dech = Math.sin(t/900);
   const kyv = Math.sin(t/1100)*2.2 + (mluvi ? Math.sin(t/140)*otevreno*1.6 : 0);
-  $('hlava').setAttribute('transform', `translate(0 ${(dech*1.5 + otevreno*2.5).toFixed(2)}) rotate(${kyv.toFixed(2)} 150 310)`);
-  $('telo').setAttribute('transform', `translate(0 ${(dech*1.2).toFixed(2)})`);
-  $('plys-celek').setAttribute('transform', `rotate(${(Math.sin(t/1300+1)*1.3).toFixed(2)} 310 440)`);
-  $('ruce').setAttribute('transform', `translate(0 ${(dech*1.2).toFixed(2)})`);
+  $('hlava').setAttribute('transform', `translate(0 ${(dech*1.5 + otevreno*2.5).toFixed(2)}) rotate(${kyv.toFixed(2)} 150 330)`);
+  $('telo').setAttribute('transform', `translate(0 ${(dech*1.6).toFixed(2)})`);
+  $('ruka').setAttribute('transform', `translate(0 ${(dech*1.6).toFixed(2)})`);
+  const pl = 1 + dech*.006;
+  $('plysA').setAttribute('transform', `translate(150 380) scale(${pl.toFixed(4)}) translate(-150 -380)`);
+  $('plysB').setAttribute('transform', `translate(150 388) scale(${pl.toFixed(4)}) translate(-150 -388)`);
+  const tep = 1 + .05*Math.sin(t/420) + otevreno*.07;
+  $('srdce').setAttribute('transform', `translate(338 ${(70+Math.sin(t/900)*3).toFixed(1)}) scale(${tep.toFixed(3)})`);
   const zv = mluvi ? 1 : .4;
   $('oboci').setAttribute('transform', `translate(0 ${(-otevreno*5*zv - 1 + Math.sin(t/1700)).toFixed(2)})`);
 
@@ -169,9 +197,9 @@ function kresli(t){
 
   // sníh
   for(const v of vlocky){
-    v.y += v.v/60; v.x += Math.sin(t/900+v.f)*.15;
-    if(v.y > 485){ v.y = -5; v.x = Math.random()*400; }
-    v.el.setAttribute('cx', v.x.toFixed(1)); v.el.setAttribute('cy', v.y.toFixed(1));
+    v.y -= v.v/60; v.x += Math.sin(t/900+v.f)*.15;
+    if(v.y < -20){ v.y = 500; v.x = Math.random()*390; }
+    v.el.setAttribute('x', v.x.toFixed(1)); v.el.setAttribute('y', v.y.toFixed(1));
   }
 }
 requestAnimationFrame(kresli);
