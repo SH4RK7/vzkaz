@@ -9,21 +9,25 @@
 body{background:radial-gradient(ellipse at 50% 30%,#245c3a,#0b2217 80%);color:#fff6e8;font-family:system-ui,sans-serif;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:14px;text-align:center;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #okno{position:relative;width:min(100%,440px,calc(78dvh*333/458 + 16px));padding:8px;border-radius:28px;background:repeating-linear-gradient(45deg,#c8202f 0 12px,#fff 12px 24px);box-shadow:0 0 0 3px #e8c15a,0 14px 44px #000a;overflow:hidden}
 canvas{display:block;width:100%;height:auto;border-radius:20px;background:#f6f5f4}
-#vzkaz{position:absolute;top:22px;left:8%;width:84%;padding:18px 14px 16px;border-radius:16px;border:3px solid #fff;background:linear-gradient(#e03a46,#a3151f);box-shadow:0 0 0 2px #7d0f18,0 8px 20px #0007;color:#fff;font:italic 600 1.3rem/1.35 Georgia,serif;text-align:center;text-shadow:0 1px 2px #0006;transform:translateY(-150%);transition:transform 3.2s cubic-bezier(.25,.6,.25,1);pointer-events:none}
+#vzkaz{position:absolute;top:26px;left:9%;width:82%;padding:30px 18px 26px;border-radius:12px;background:radial-gradient(ellipse at 50% 0%,#ee4b57,#c11f2c 55%,#a01521);box-shadow:inset 0 0 0 2px rgba(255,255,255,.28),inset 0 0 0 7px #b01a26,inset 0 0 0 8.5px rgba(232,193,90,.95),0 12px 26px #0008;color:#fff7e3;font:italic 600 1.4rem/1.4 Georgia,'Times New Roman',serif;letter-spacing:.02em;text-align:center;text-shadow:0 1px 3px #0007;transform:translateY(-170%);transition:transform 3.4s cubic-bezier(.22,.6,.2,1);pointer-events:none}
 #vzkaz.dole{transform:translateY(0)}
-#vzkaz::before,#vzkaz::after{content:"";position:absolute;top:-60px;width:2px;height:60px;background:#e8c15a}
-#vzkaz::before{left:22%}#vzkaz::after{right:22%}
-#vzkazText{white-space:pre-wrap}
-#vzkazText::after{content:"|";opacity:.6;animation:bliká 1s steps(1) infinite}
-@keyframes bliká{50%{opacity:0}}
+#vzkaz .provaz{position:absolute;top:-80px;width:2px;height:80px;background:linear-gradient(#c9a23f,#f1d57a)}
+#vzkaz .provaz.l{left:22%}#vzkaz .provaz.r{right:22%}
+#vzkaz .lem{position:absolute;left:8px;right:8px;height:12px;background:radial-gradient(circle at 7px 6px,#fff 6px,transparent 6.6px) repeat-x;background-size:14px 12px;filter:drop-shadow(0 1px 1px #0004)}
+#vzkaz .lem.h{top:-5px}#vzkaz .lem.d{bottom:-5px;transform:scaleY(-1)}
+#vzkaz .ozdoba{display:block;position:relative;height:14px;margin:0 auto 8px;width:60%;background:linear-gradient(90deg,transparent,#e8c15a 25%,#e8c15a 75%,transparent) center/100% 1.5px no-repeat}
+#vzkaz .ozdoba::after{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;background:#e8c15a;transform:translate(-50%,-50%) rotate(45deg)}
+#vzkazText .sl{display:inline-block;white-space:nowrap}
+#vzkazText .z{display:inline-block;opacity:0;transform:translateY(7px);filter:blur(3px);animation:zjev .9s ease-out forwards}
+@keyframes zjev{to{opacity:1;transform:none;filter:none}}}
 #text{min-height:3.4em;font-size:1.25rem;line-height:1.4}
 .srdce{position:fixed;bottom:-40px;font-size:28px;animation:let 4s linear forwards;pointer-events:none}
 @keyframes let{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
 </style>
 </head>
 <body>
-<div id="okno"><canvas id="scena" width="666" height="916"></canvas><div id="vzkaz"><span id="vzkazText"></span></div></div>
-<p id="text">Klepni na Punche 🎄<br><small>Zesil si zvuk.</small></p>
+<div id="okno"><canvas id="scena" width="666" height="916"></canvas><div id="vzkaz"><i class="provaz l"></i><i class="provaz r"></i><i class="lem h"></i><i class="lem d"></i><span class="ozdoba"></span><span id="vzkazText"></span></div></div>
+<p id="text">Klepni na Punche<br><small>Zesil si zvuk.</small></p>
 <script>
 // ===== TEXT VZKAZU (používá se jen pro náhradní hlas telefonu, když chybí nahrávka) =====
 const VETY = [
@@ -46,7 +50,6 @@ const text = $('text'), cv = $('scena'), x = cv.getContext('2d');
 const ladeni = location.hash === '#ladeni';
 let bezi = false, mluvi = false, analyser = null, data = null;
 let otevreno = 0, siroko = 0, oci = ladeni ? 1 : 0, ociCil = ladeni ? 1 : 0;
-const HX = 217, HY = 108;   // poloha čepice na Punchově hlavě
 const img = new Image(); img.src = ILUSTRACE;
 
 // hlasitost -> otevření pusy, "šumivost" -> šířka (viseme)
@@ -94,22 +97,6 @@ function svetylka(t){
   }
 }
 
-function cepice(){
-  x.save();
-  x.translate(HX, HY); x.rotate(-.5);
-  // čepice
-  const g = x.createLinearGradient(0,-60,0,0); g.addColorStop(0,'#e63946'); g.addColorStop(1,'#a3151f');
-  x.fillStyle = g;
-  x.beginPath(); x.moveTo(-40,-4); x.bezierCurveTo(-40,-44,0,-66,46,-46); x.bezierCurveTo(32,-30,38,-14,40,-4); x.closePath(); x.fill();
-  x.strokeStyle = 'rgba(80,0,10,.35)'; x.lineWidth = 1; x.stroke();
-  // bílý lem
-  x.fillStyle = '#fff'; x.strokeStyle = '#dfe6ee'; x.lineWidth = 1.2;
-  x.beginPath(); x.roundRect(-46,-10,92,17,8.5); x.fill(); x.stroke();
-  // bambule
-  x.beginPath(); x.arc(48,-46,9.5,0,7); x.fill(); x.stroke();
-  x.restore();
-}
-
 function kresli(t){
   requestAnimationFrame(kresli);
   if(!img.complete || !img.naturalWidth) return;
@@ -122,7 +109,6 @@ function kresli(t){
   const dech = 1 + Math.sin(t/950)*.004;
   x.setTransform(2*dech,0,0,2*dech, -10*dech + (1-dech)*333, -10*dech + (1-dech)*458*2);
   x.drawImage(img, 0, 0);
-  cepice();
 
   // otevřené oči (mrknutí = chvíli se vrací původní zavřené oko)
   const mrk = ((t+1200) % 3700 < 130) ? 0.05 : 1;
@@ -167,19 +153,22 @@ function kresli(t){
 }
 requestAnimationFrame(kresli);
 
-// cedulka, která se spustí shora a vzkaz se na ni postupně napíše
-const VZKAZ = 'Nyní si dárek můžeš vyzkoušet 🎁';
-let psani = null, spusteni = null;
+// cedulka, která se spustí shora; písmena se jemně objevují jedno za druhým
+const VZKAZ = 'Nyní si dárek můžeš vyzkoušet';
 function ukazVzkaz(){
   const v = $('vzkaz'), t = $('vzkazText'); t.textContent = '';
-  clearInterval(psani); clearTimeout(spusteni);
-  v.classList.add('dole');
-  spusteni = setTimeout(()=>{
-    const znaky = Array.from(VZKAZ); let i = 0;
-    psani = setInterval(()=>{ t.textContent = znaky.slice(0, ++i).join(''); if(i >= znaky.length) clearInterval(psani); }, 95);
-  }, 3000);
+  let i = 0;
+  VZKAZ.split(' ').forEach((slovo, k, pole) => {
+    const w = document.createElement('span'); w.className = 'sl';
+    for(const ch of slovo){
+      const z = document.createElement('span'); z.className = 'z'; z.textContent = ch;
+      z.style.animationDelay = (2.6 + i*.085).toFixed(3) + 's'; i++; w.appendChild(z);
+    }
+    t.appendChild(w); if(k < pole.length-1){ t.appendChild(document.createTextNode(' ')); i++; }
+  });
+  void v.offsetWidth; v.classList.add('dole');
 }
-function skryjVzkaz(){ clearInterval(psani); clearTimeout(spusteni); $('vzkaz').classList.remove('dole'); $('vzkazText').textContent = ''; }
+function skryjVzkaz(){ $('vzkaz').classList.remove('dole'); $('vzkazText').textContent = ''; }
 if(location.hash === '#konec') window.addEventListener('load', ukazVzkaz);
 
 function srdicka(){
@@ -189,7 +178,7 @@ function srdicka(){
     document.body.appendChild(s); setTimeout(()=>s.remove(),4100);
   }, i*130);
 }
-function konec(){ mluvi=false; srdicka(); ukazVzkaz(); setTimeout(()=>{ ociCil=0; bezi=false; },1500); text.innerHTML='Veselé Vánoce 🎄<br><small>Klepni znovu</small>'; text.style.visibility='visible'; }
+function konec(){ mluvi=false; srdicka(); ukazVzkaz(); setTimeout(()=>{ ociCil=0; bezi=false; },1500); text.innerHTML='Veselé Vánoce<br><small>Klepni znovu</small>'; text.style.visibility='visible'; }
 
 function veta(i){
   if(i >= VETY.length) return konec();
