@@ -81,18 +81,27 @@ function kresli(t){
     x.restore();
   }
 
-  // otevřená pusa (rty, tmavý vnitřek, jazyk)
-  const d = otevreno*9;
-  if(d > .4){
-    const w = 6.5 + 3*siroko - 1.5*otevreno, ry = .8 + d*.55*(1-.3*siroko);
-    x.save();
-    x.translate(188+.2*d, 193.2+.45*d); x.rotate(-.46);
-    elipsa(0,0,w,ry,0); x.fillStyle = '#35120f'; x.fill();
-    x.save(); elipsa(0,0,w,ry,0); x.clip();
-    x.fillStyle = '#d9747c'; elipsa(0,ry*.75,w*.6,ry*.5,0); x.fill();   // jazyk
+  // pusa: štěrbina podél původní čáry úst, spodní ret se spouští dolů
+  const d = otevreno*6.5;
+  if(d > .35){
+    const ux = .896, uy = -.444, nx = .444, ny = .896;            // směr úst a kolmice dolů
+    const roz = siroko*1.6 - otevreno*.8;                          // široké hlásky natáhnou, kulaté stáhnou koutky
+    const Ax = 180.3 - ux*roz, Ay = 197.3 - uy*roz, Bx = 195.7 + ux*roz, By = 189.3 + uy*roz;
+    const mx = (Ax+Bx)/2, my = (Ay+By)/2;
+    const horni = (px,py) => [px - nx*.6, py - ny*.6];
+    const [hx,hy] = horni(mx,my);
+    const lx = mx + nx*d*2, ly = my + ny*d*2;                      // spodní ret
+    const cesta = () => { x.beginPath(); x.moveTo(Ax,Ay); x.quadraticCurveTo(hx,hy,Bx,By); x.quadraticCurveTo(lx,ly,Ax,Ay); x.closePath(); };
+    cesta(); x.fillStyle = '#3b1615'; x.fill();
+    x.save(); cesta(); x.clip();
+    x.fillStyle = '#cf6d75'; elipsa(mx+nx*d*.55, my+ny*d*.55, 4.2, Math.max(.4,d*.28), -.46); x.fill();   // jazyk
     x.restore();
-    elipsa(0,0,w,ry,0); x.strokeStyle = '#bd7471'; x.lineWidth = 1.3; x.stroke();  // rty
-    x.restore();
+    x.strokeStyle = '#c47a79'; x.lineWidth = 1.5; x.lineCap = 'round'; x.lineJoin = 'round';
+    x.beginPath(); x.moveTo(Bx,By); x.quadraticCurveTo(lx,ly,Ax,Ay); x.stroke();                       // spodní ret
+    x.strokeStyle = 'rgba(255,225,220,.55)'; x.lineWidth = .7;
+    x.beginPath(); x.moveTo(Bx-.8,By+1.1); x.quadraticCurveTo(lx+.4,ly+1.7,Ax+.6,Ay+1.1); x.stroke();  // odlesk
+    x.strokeStyle = '#8a4f4c'; x.lineWidth = 1.1;
+    x.beginPath(); x.moveTo(Ax,Ay); x.quadraticCurveTo(hx,hy,Bx,By); x.stroke();                       // horní ret
   }
 }
 requestAnimationFrame(kresli);
